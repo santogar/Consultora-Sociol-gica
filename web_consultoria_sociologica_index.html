@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Consultoría Sociológica — Análisis de Datos y Estudios Sociales</title>
+  <meta name="description" content="Equipo de sociólogos especializados en análisis de datos: demografía, estudios de mercado, evaluación de impacto y más." />
+  <meta name="theme-color" content="#0b1220" />
+  <meta property="og:title" content="Consultoría Sociológica — Análisis de Datos" />
+  <meta property="og:description" content="Demografía, mercado, impacto. Resultados claros y accionables." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1200&auto=format&fit=crop" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220;         /* azul muy oscuro */
+      --panel:#0f172a;      /* pizarra */
+      --panel-2:#111827;    /* gris carbón */
+      --text:#e5e7eb;       /* gris claro */
+      --muted:#9ca3af;      /* gris medio */
+      --brand:#4f46e5;      /* índigo elegante */
+      --brand-2:#22d3ee;    /* acento cian */
+      --ok:#10b981;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; background:linear-gradient(180deg, var(--bg), #0a0f1a); color:var(--text); font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji"; line-height:1.6}
+    a{color:inherit; text-decoration:none}
+    .container{width:100%; max-width:1150px; margin:0 auto; padding:0 20px}
+    header{position:sticky; top:0; z-index:40; backdrop-filter:saturate(140%) blur(8px); background:rgba(11,18,32,.6); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:68px}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.2px}
+    .brand .logo{display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow:var(--shadow); font-size:18px}
+    .brand span{font-weight:700}
+    .menu{display:flex; gap:20px}
+    .menu a{padding:10px 12px; border-radius:12px; color:var(--muted)}
+    .menu a:hover{background:rgba(255,255,255,.06); color:#fff}
+    .cta{padding:10px 16px; border-radius:14px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#06101b; font-weight:700; box-shadow:var(--shadow)}
+    .cta:hover{transform:translateY(-1px)}
+    .hamb{display:none}
+
+    /* Hero */
+    .hero{padding:86px 0 40px; position:relative; overflow:hidden}
+    .hero .wrap{display:grid; grid-template-columns: 1.2fr 1fr; gap:28px; align-items:center}
+    .badge{display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); padding:6px 10px; border:1px solid rgba(255,255,255,.08); border-radius:999px; background:rgba(255,255,255,.03)}
+    h1{font-size:42px; line-height:1.12; margin:14px 0 10px; letter-spacing:.3px}
+    .lead{font-size:17px; color:#cbd5e1; max-width:52ch}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
+    .stat{background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:14px}
+    .stat b{font-size:20px}
+
+    /* Sections */
+    section{padding:64px 0}
+    h2{font-size:28px; margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .card h3{margin:0 0 8px; font-size:18px}
+
+    /* About */
+    .about{display:grid; grid-template-columns: 1.1fr 1fr; gap:24px}
+    .about .pill{display:inline-block; font-size:12px; color:var(--muted); padding:6px 10px; border:1px solid rgba(255,255,255,.08); border-radius:999px}
+
+    /* Contact */
+    form{display:grid; gap:12px; margin-top:12px}
+    input, textarea{width:100%; background:#0b1220; color:#e5e7eb; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:12px 14px; font:inherit}
+    textarea{min-height:120px; resize:vertical}
+    .actions{display:flex; gap:12px; align-items:center}
+    .ghost{padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.14); color:#e5e7eb}
+
+    footer{padding:36px 0 56px; color:var(--muted); border-top:1px solid rgba(255,255,255,.06)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .wrap{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+    }
+    @media (max-width: 760px){
+      .menu{display:none}
+      .hamb{display:block; background:none; border:0; color:#fff; font-size:22px}
+      .mobile{display:none; position:absolute; top:68px; left:0; right:0; background:rgba(11,18,32,.98); border-bottom:1px solid rgba(255,255,255,.06); padding:12px 0}
+      .mobile a{display:block; padding:14px 20px; color:#cbd5e1}
+      .mobile a:hover{background:rgba(255,255,255,.06)}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Inicio">
+        <div class="logo" aria-hidden="true">Σ</div>
+        <span>Consultoría Sociológica</span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#sobre">Sobre nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <a class="cta" href="#contacto">Pide una reunión</a>
+      </nav>
+      <button class="hamb" id="hamb" aria-label="Abrir menú">☰</button>
+    </div>
+    <div class="mobile" id="mobile">
+      <a href="#servicios">Servicios</a>
+      <a href="#sobre">Sobre nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container" id="home">
+    <div class="wrap">
+      <div>
+        <span class="badge">Moderno • Sobrio • Elegante</span>
+        <h1>Investigación social y <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">análisis de datos</span> para decisiones con evidencia</h1>
+        <p class="lead">Somos un equipo de sociólogos <b>especializados en el análisis de datos</b> y resultados, con una <b>proyección polivalente</b>. Desarrollamos análisis demográficos, estudios de mercado y evaluaciones de impacto para transformar información en acción.</p>
+        <div style="margin-top:16px; display:flex; gap:12px">
+          <a class="cta" href="#contacto">Solicitar propuesta</a>
+          <a class="ghost" href="#servicios">Ver servicios</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>Demografía</b><div class="muted">Estructura, natalidad, migraciones</div></div>
+          <div class="stat"><b>Mercado</b><div class="muted">Consumo, segmentación, insights</div></div>
+          <div class="stat"><b>Impacto</b><div class="muted">Evaluación, indicadores, ROI social</div></div>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Tarjeta de valor">
+        <h3 style="margin:0 0 10px">Qué entregamos</h3>
+        <ul style="margin:0; padding-left:18px">
+          <li>Informes claros y ejecutivos</li>
+          <li>Dashboards e indicadores clave</li>
+          <li>Recomendaciones accionables</li>
+        </ul>
+        <div style="margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px">
+          <div class="card"><b>Cuanti</b><div class="muted">Encuestas, INE, microdatos, modelado</div></div>
+          <div class="card"><b>Cuali</b><div class="muted">Entrevistas, focus groups, etnografía</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <h2>Servicios</h2>
+      <p class="muted">Diseñamos y ejecutamos investigación a medida, combinando metodologías cuantitativas y cualitativas.</p>
+      <div class="grid-3" style="margin-top:16px">
+        <article class="card" aria-label="Análisis demográficos">
+          <h3>Analítica demográfica</h3>
+          <p>Estructura por edades, fecundidad, natalidad, migraciones, proyecciones. Indicadores y visualizaciones para comprender tendencias poblacionales.</p>
+        </article>
+        <article class="card" aria-label="Estudios de mercado">
+          <h3>Estudios de mercado</h3>
+          <p>Segmentación, hábitos de consumo, encuestas y análisis de datos. Insights prácticos para posicionamiento y crecimiento.</p>
+        </article>
+        <article class="card" aria-label="Evaluación de impacto">
+          <h3>Evaluación de impacto</h3>
+          <p>Teorías del cambio, KPIs, ROI social. Medimos efectos y formulamos recomendaciones para la toma de decisiones.</p>
+        </article>
+        <article class="card" aria-label="Diseño de investigación">
+          <h3>Diseño de investigación</h3>
+          <p>Muestreo, cuestionarios, guías de entrevista y protocolos. Rigor metodológico orientado a resultados.</p>
+        </article>
+        <article class="card" aria-label="Dashboards y data storytelling">
+          <h3>Dashboards & Data Storytelling</h3>
+          <p>Cuadros de mando, visualizaciones y narrativas ejecutivas para comunicar hallazgos de forma clara.</p>
+        </article>
+        <article class="card" aria-label="Asesoría en políticas públicas">
+          <h3>Políticas públicas</h3>
+          <p>Diagnóstico, diseño y evaluación de intervenciones. Evidencia para mejorar servicios y programas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section id="sobre">
+    <div class="container about">
+      <div>
+        <span class="pill">Equipo de sociólogos especializados en análisis de datos</span>
+        <h2>Sobre nosotros</h2>
+        <p>Somos <strong>sociólogos especializados en análisis de datos</strong> y resultados, con una <strong>proyección polivalente</strong>. Integramos fuentes oficiales (INE, CIS, etc.), encuestas propias y técnicas cualitativas para ofrecer diagnósticos precisos y recomendaciones accionables.</p>
+        <ul style="margin:0; padding-left:18px">
+          <li>Metodologías cuantitativas y cualitativas integradas</li>
+          <li>Rigurosidad técnica y comunicación clara</li>
+          <li>Soluciones a medida para empresas, ONGs y administraciones</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px">Tecnologías y métodos</h3>
+        <p class="muted">SPSS, Excel, Python, visualización; Chi-cuadrado, V de Cramer, segmentación y proyecciones demográficas.</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px">
+          <div class="stat"><b>Cuantitativo</b><div class="muted">Encuestas, microdatos, modelos</div></div>
+          <div class="stat"><b>Cualitativo</b><div class="muted">Entrevistas, focus groups</div></div>
+          <div class="stat"><b>Tableros</b><div class="muted">KPIs, indicadores</div></div>
+          <div class="stat"><b>Informes</b><div class="muted">Ejec. y técnicos</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <h2>Contacto</h2>
+      <p class="muted">Cuéntanos brevemente tu necesidad y te responderemos en menos de 24–48 h.</p>
+      <div class="about">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Escríbenos</h3>
+          <p class="muted">Email directo: <a href="mailto:carciacolmenasantos@gmail.com">carciacolmenasantos@gmail.com</a></p>
+          <form id="form">
+            <label>
+              <span>Nombre</span>
+              <input type="text" name="nombre" placeholder="Tu nombre" required />
+            </label>
+            <label>
+              <span>Correo</span>
+              <input type="email" name="correo" placeholder="tu@email.com" required />
+            </label>
+            <label>
+              <span>Mensaje</span>
+              <textarea name="mensaje" placeholder="Cuéntanos tu proyecto" required></textarea>
+            </label>
+            <div class="actions">
+              <button class="cta" type="submit">Enviar consulta</button>
+              <button class="ghost" type="reset">Limpiar</button>
+            </div>
+          </form>
+          <p id="status" class="muted" role="status" aria-live="polite" style="margin-top:8px"></p>
+        </div>
+        <div>
+          <div class="card">
+            <h3 style="margin:0 0 8px">Cómo trabajamos</h3>
+            <ol style="margin:0; padding-left:18px">
+              <li>Reunión inicial (30–45 min): objetivos y alcance.</li>
+              <li>Propuesta metodológica y presupuesto.</li>
+              <li>Ejecución, entregables y sesión de resultados.</li>
+            </ol>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <h3 style="margin:0 0 8px">Garantía</h3>
+            <p class="muted">Rigor metodológico, plazos claros y entregables accionables. Transparencia total durante el proceso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>© <span id="year"></span> Consultoría Sociológica</div>
+      <div class="muted">Modernidad, sobriedad y elegancia al servicio de la evidencia</div>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const hamb = document.getElementById('hamb');
+    const mobile = document.getElementById('mobile');
+    hamb?.addEventListener('click', ()=>{
+      const visible = mobile.style.display === 'block';
+      mobile.style.display = visible ? 'none' : 'block';
+    });
+
+    // Formulario: construimos un mailto con el contenido
+    const form = document.getElementById('form');
+    const status = document.getElementById('status');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      const nombre = encodeURIComponent(data.get('nombre'));
+      const correo = encodeURIComponent(data.get('correo'));
+      const mensaje = encodeURIComponent(data.get('mensaje'));
+      const subject = encodeURIComponent('Consulta desde la web');
+      const body = encodeURIComponent(`Nombre: ${decodeURIComponent(nombre)}\nEmail: ${decodeURIComponent(correo)}\n\nMensaje:\n${decodeURIComponent(mensaje)}`);
+      const mail = `mailto:carciacolmenasantos@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = mail;
+      status.textContent = 'Abriendo tu gestor de correo…';
+    });
+  </script>
+</body>
+</html>
